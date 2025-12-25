@@ -1,0 +1,15 @@
+{
+  "name": "backend-graphql",
+  "version": "1.0.0",
+  "description": "GraphQL API using Apollo Server",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.9.0",
+    "graphql": "^16.8.0",
+    "pg": "^8.11.0"
+  }
+}

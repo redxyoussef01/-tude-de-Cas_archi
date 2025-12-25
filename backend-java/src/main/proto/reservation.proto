@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package com.hotel.reservation.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.reservation.grpc.gen";
+
+service ReservationService {
+  rpc CreateReservation (CreateReservationRequest) returns (ReservationResponse);
+  rpc GetReservation (GetReservationRequest) returns (ReservationResponse);
+  rpc UpdateReservation (UpdateReservationRequest) returns (ReservationResponse);
+  rpc DeleteReservation (DeleteReservationRequest) returns (DeleteReservationResponse);
+}
+
+message Client {
+  int64 id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+}
+
+message ReservationResponse {
+  int64 id = 1;
+  Client client = 2;
+  int64 chambreId = 3;
+  string dateDebut = 4;
+  string dateFin = 5;
+  string preferences = 6;
+}
+
+message CreateReservationRequest {
+  Client client = 1;
+  int64 chambreId = 2;
+  string dateDebut = 3;
+  string dateFin = 4;
+  string preferences = 5;
+}
+
+message GetReservationRequest {
+  int64 id = 1;
+}
+
+message UpdateReservationRequest {
+  int64 id = 1;
+  string dateDebut = 2;
+  string dateFin = 3;
+  string preferences = 4;
+}
+
+message DeleteReservationRequest {
+  int64 id = 1;
+}
+
+message DeleteReservationResponse {
+  bool success = 1;
+}
